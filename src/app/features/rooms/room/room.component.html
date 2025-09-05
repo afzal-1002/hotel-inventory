@@ -1,0 +1,42 @@
+<div class="container mt-4">
+    <p>Welcome to the Room Management System</p>
+</div>
+
+<app-room-list [rooms]="roomsList" [title]="'New Title'" (selectedRoom)="onRoomSelected($event)"></app-room-list>
+
+<div class="container">
+
+    <button class="btn btn-primary" (click)="addRoom()">
+        Add Room
+    </button>
+
+</div>
+
+
+<hr>
+<div class="container">
+
+    <button class="btn btn-primary" (click)="updateRoom()">
+        Update Room
+    </button>
+
+</div>
+
+<hr>
+<div class="container">
+
+    <button class="btn btn-primary" (click)="getPhotos()">
+        Get Photos
+    </button>
+
+</div>
+
+<hr>
+<div class="container" *ngIf="selectedRoomDetails">
+    <h2>Selected Room</h2>
+    <h3>{{selectedRoomDetails.roomNumber}}</h3>
+    <p>Room Type: {{selectedRoomDetails.roomType}}</p>
+    <p>Price: {{selectedRoomDetails.price | currency:'USD'}}</p>
+    <p>Description: {{selectedRoomDetails.amenities| slice:0:10}}</p>
+</div>
+
