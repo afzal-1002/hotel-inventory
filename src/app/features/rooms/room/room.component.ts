@@ -7,19 +7,20 @@ import { DatePipe, UpperCasePipe, LowerCasePipe, TitleCasePipe, CurrencyPipe } f
 import { DecimalPipe, PercentPipe, JsonPipe, SlicePipe, AsyncPipe } from '@angular/common';
 import { User } from '../../users/user/users';
 import { RoomListComponent } from '../room-list/room-list.component';
-import { RoomsService } from '../../../services/rooms/rooms.service';
+import { RoomsService } from '../../../core/services/rooms/rooms.service';
 import { Observable } from 'rxjs';
 import { HttpEventType } from '@angular/common/http';
 
 @Component({
   selector: 'app-room',
-  imports: [RoomListComponent, NgIf, CurrencyPipe, SlicePipe],
+  imports: [RoomListComponent, NgIf, CurrencyPipe, SlicePipe, UpperCasePipe, JsonPipe],
   templateUrl: './room.component.html',
   styleUrl: './room.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RoomComponent implements OnInit, DoCheck {
-
+  title: string = 'Room Component';
+  
   // Sample room data
   roomsList: Room[] = [];
 
@@ -33,9 +34,8 @@ export class RoomComponent implements OnInit, DoCheck {
 
 
 
-  selectedRoomDetails: Room | null = null;
   selectedRoom: Room | null = null;
-  title: string = '';
+  
 
   constructor(private roomService: RoomsService) { }
 
@@ -44,47 +44,29 @@ export class RoomComponent implements OnInit, DoCheck {
   }
 
   ngOnInit(): void {
-    // Initialization logic can go here
-    // this.roomService.getRooms().subscribe( {
-    //   next: (rooms: Room[]) => {
-    //     console.log('Rooms fetched:', rooms);
+    // this.roomService.getRooms().subscribe(rooms => {
+    //   if (rooms && rooms.length > 0) {
     //     this.roomsList = rooms;
-    //     if (rooms.length > 0) {
-    //       this.selectedRoomDetails = rooms[0]; // Default to the first room
-    //     }
-    //   },
-    //   error: (error) => {
-    //     console.error('Error fetching rooms:', error);
-    //     this.roomsList = []; // Reset roomsList on error
-    //     this.selectedRoomDetails = null; // Reset selected room details
-    //   },
-    //   complete: () => {
-    //     console.log('Room fetching completed');
+    //     this.selectedRoomDetails = rooms[0];
+    //   } else {
+    //     this.roomsList = [];
+    //     this.selectedRoomDetails = null;
     //   }
-    // }
-    // );
-
-    this.roomService.getRooms().subscribe(rooms => {
-      if (rooms && rooms.length > 0) {
-        this.roomsList = rooms;
-        this.selectedRoomDetails = rooms[0];
-      } else {
-        this.roomsList = [];
-        this.selectedRoomDetails = null;
-      }
-    });
+    // });
 
     // this.stream.subscribe(data => { console.log('Stream data:', data); });
 
-    if (this.selectedRoomDetails) {
-      this.selectedRoomDetails = null; // Default to the first room
+    this.roomsList = this.roomService.getRooms();
+    console.log('Rooms List:', this.roomsList);
+    if (!this.selectedRoom) {
+      this.selectedRoom = null; // Default to the first room
     }
   }
 
   toggle(): void { console.log('Toggle function called'); }
 
   onRoomSelected(room: Room): void {
-    this.selectedRoomDetails = room;
+    this.selectedRoom = room;
     console.log('Room selected in parent:', room);
 
 
@@ -95,7 +77,7 @@ export class RoomComponent implements OnInit, DoCheck {
   addRoom(): void {
     console.log('Add room button clicked');
     // Logic to add a new room can be implemented here
-    const newRoom: CreateRoomDto =
+    const newRoom: Room =
     {
       roomNumber: '10',
       roomType: 'Deluxe Room',
@@ -108,13 +90,17 @@ export class RoomComponent implements OnInit, DoCheck {
       rating: 4.5,
     };
 
-    this.roomService.addRoom(newRoom).subscribe((data) => {
-      this.roomsList = data;
-    });
+    // this.roomService.addRoom(newRoom).subscribe((data) => {
+    //   this.roomsList = data;
+    // });
 
+    // this.roomsList = this.roomService.addRoom(newRoom);
+
+    this.roomsList = [...this.roomsList, newRoom]; // Immutable update
+    this.selectedRoom = newRoom;
 
     // Select the newly added room
-    console.log('New room added:', this.selectedRoomDetails);
+    console.log('New room added:', this.selectedRoom);
 
     this.title = 'New Room Added';
   }

@@ -1,10 +1,26 @@
-<div class="container mt-4">
-    <p>Welcome to the Room Management System</p>
+<div class="d-flex justify-content-center bg-light p-3 mb-3 mt-3 ml-6 mr-6 border border-primary rounded">
+    <div class="bg-light text-primary p-3 text-center ">
+        <h3>Welcome to Hotel Inventory Management System</h3>
+    </div>
 </div>
 
-<app-room-list [rooms]="roomsList" [title]="'New Title'" (selectedRoom)="onRoomSelected($event)"></app-room-list>
+<div class="text-center bg-light p-3">
+     
+    <p class="bg-light text-primary"> Welcome to Hotel Inventory Management {{title | uppercase}}</p>
+</div>
 
-<div class="container">
+
+<app-room-list [rooms]="roomsList" [title]="'New Title'" (selectedRoom)="onRoomSelected($event)" ></app-room-list>
+
+<div class="d-flex justify-content-between" style="margin: 0 200px;">
+  <button class="btn btn-primary" (click)="addRoom()">Add Room</button>
+  <button class="btn btn-primary" (click)="updateRoom()"> Update Room </button>
+  <button class="btn btn-primary" (click)="getPhotos()"> Get Photos </button>
+</div>
+
+
+
+<!-- <div class="container">
 
     <button class="btn btn-primary" (click)="addRoom()">
         Add Room
@@ -16,9 +32,7 @@
 <hr>
 <div class="container">
 
-    <button class="btn btn-primary" (click)="updateRoom()">
-        Update Room
-    </button>
+    <button class="btn btn-primary" (click)="updateRoom()"> Update Room </button>
 
 </div>
 
@@ -29,14 +43,16 @@
         Get Photos
     </button>
 
-</div>
+</div> -->
 
 <hr>
-<div class="container" *ngIf="selectedRoomDetails">
+<div class="container" *ngIf="selectedRoom">
     <h2>Selected Room</h2>
-    <h3>{{selectedRoomDetails.roomNumber}}</h3>
-    <p>Room Type: {{selectedRoomDetails.roomType}}</p>
-    <p>Price: {{selectedRoomDetails.price | currency:'USD'}}</p>
-    <p>Description: {{selectedRoomDetails.amenities| slice:0:10}}</p>
-</div>
+     <h3>{{selectedRoom.roomNumber}}</h3>
+    <p>{{selectedRoom | json}}</p>
 
+    <!-- <h3>{{selectedRoom.roomNumber}}</h3> -->
+    <p>Room Type: {{selectedRoom.roomType}}</p>
+    <p>Price: {{selectedRoom.price | currency:'USD'}}</p>
+    <p>Description: {{selectedRoom.amenities| slice:0:10}}</p> 
+</div>
